@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jelajah Biografi: Memetik Keteladanan Tokoh Inspiratif</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        maluku: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        gold: {
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Animations & Utilities */
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Flip Card 3D Effect */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .flipped .transform-style-3d { transform: rotateY(180deg); }
+
+        /* Hide Scrollbar for Horizontal Nav on Mobile */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Navbar / Header -->
+    <header class="bg-maluku-900 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo & Brand -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('beranda')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-maluku-900 font-extrabold text-xl shadow-md">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-sm sm:text-base leading-tight">Jelajah Biografi</h1>
+                        <p class="text-[10px] sm:text-xs text-maluku-100 opacity-90">SMAN 29 Maluku Tengah</p>
+                    </div>
+                </div>
+                
+                <!-- Badge Jenjang -->
+                <div class="hidden sm:flex items-center space-x-2 bg-maluku-800/80 px-3 py-1.5 rounded-full border border-maluku-700 text-xs font-medium text-gold-400">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>Bahasa Indonesia • Kelas X (Fase E)</span>
+                </div>
+            </div>
+
+            <!-- Navigasi Tab (Scrollable di HP) -->
+            <nav class="flex space-x-1 sm:space-x-2 overflow-x-auto no-scrollbar pb-2 pt-1" id="main-nav">
+                <button onclick="switchTab('beranda')" data-tab="beranda" class="nav-btn active whitespace-nowrap px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center space-x-2 bg-gold-500 text-maluku-900 shadow-sm">
+                    <i class="fa-solid fa-house"></i><span>Beranda</span>
+                </button>
+                <button onclick="switchTab('tujuan')" data-tab="tujuan" class="nav-btn whitespace-nowrap px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center space-x-2 text-maluku-100 hover:bg-maluku-800">
+                    <i class="fa-solid fa-bullseye"></i><span>CP & TP</span>
+                </button>
+                <button onclick="switchTab('materi')" data-tab="materi" class="nav-btn whitespace-nowrap px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center space-x-2 text-maluku-100 hover:bg-maluku-800">
+                    <i class="fa-solid fa-layer-group"></i><span>Ruang Materi</span>
+                </button>
+                <button onclick="switchTab('tokoh')" data-tab="tokoh" class="nav-btn whitespace-nowrap px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center space-x-2 text-maluku-100 hover:bg-maluku-800">
+                    <i class="fa-solid fa-star"></i><span>Tokoh Inspiratif</span>
+                </button>
+                <button onclick="switchTab('kuis')" data-tab="kuis" class="nav-btn whitespace-nowrap px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center space-x-2 text-maluku-100 hover:bg-maluku-800">
+                    <i class="fa-solid fa-pen-to-square"></i><span>Kuis</span>
+                </button>
+                <button onclick="switchTab('refleksi')" data-tab="refleksi" class="nav-btn whitespace-nowrap px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center space-x-2 text-maluku-100 hover:bg-maluku-800">
+                    <i class="fa-solid fa-heart"></i><span>Refleksi</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- 1. TAB BERANDA -->
+        <section id="tab-beranda" class="tab-content fade-in">
+            <div class="relative overflow-hidden bg-gradient-to-br from-maluku-800 via-maluku-700 to-maluku-900 rounded-3xl shadow-xl text-white p-6 sm:p-10 md:p-12 mb-8">
+                <!-- Dekorasi Latar -->
+                <div class="absolute -top-24 -right-24 w-72 h-72 bg-gold-500/20 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-maluku-500/30 rounded-full blur-3xl"></div>
+                
+                <div class="relative z-10 max-w-3xl">
+                    <span class="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-gold-400 mb-5">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>Media Pembelajaran Interaktif • Kurikulum Merdeka</span>
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight mb-4">
+                        Jelajah Biografi:<br>
+                        <span class="text-gold-400">Memetik Keteladanan</span> Tokoh Inspiratif
+                    </h2>
+                    <p class="text-maluku-50 text-sm sm:text-base md:text-lg leading-relaxed mb-8 opacity-95">
+                        Halo, Generasi Hebat! Selamat datang di ruang belajar Bahasa Indonesia Kelas X (Fase E). Mari selami kisah hidup para tokoh besar Nusantara dan dunia untuk menemukan nilai-nilai luhur yang dapat menginspirasi langkah kita hari ini.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-3 sm:gap-4">
+                        <button onclick="switchTab('materi')" class="px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-maluku-900 font-bold text-sm sm:text-base shadow-lg hover:shadow-xl transition-all flex items-center space-x-2 transform hover:-translate-y-0.5">
+                            <span>Mulai Belajar</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button onclick="toggleModal('modal-petunjuk', true)" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold text-sm sm:text-base backdrop-blur-sm transition-all flex items-center space-x-2">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>Petunjuk Penggunaan</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Identitas Pengembang -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-xl bg-maluku-50 text-maluku-600 flex items-center justify-center text-xl flex-shrink-0">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Pengembang Media</p>
+                        <p class="font-bold text-slate-800 text-sm sm:text-base">Armiah Untung, S.Pd.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-xl bg-gold-100 text-gold-600 flex items-center justify-center text-xl flex-shrink-0">
+                        <i class="fa-solid fa-school"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Instansi</p>
+                        <p class="font-bold text-slate-800 text-sm sm:text-base">SMA Negeri 29 Maluku Tengah</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-xl flex-shrink-0">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Mata Pelajaran</p>
+                        <p class="font-bold text-slate-800 text-sm sm:text-base">Bahasa Indonesia • Kelas X</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. TAB TUJUAN PEMBELAJARAN (CP/TP) -->
+        <section id="tab-tujuan" class="tab-content hidden fade-in">
+            <div class="mb-6">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-maluku-900 flex items-center space-x-3">
+                    <i class="fa-solid fa-bullseye text-gold-500"></i>
+                    <span>Capaian & Tujuan Pembelajaran</span>
+                </h2>
+                <p class="text-slate-600 mt-1 text-sm sm:text-base">Acuan Kurikulum Merdeka untuk Materi Teks Biografi Kelas X (Fase E).</p>
+            </div>
+
+            <!-- Capaian Pembelajaran -->
+            <div class="bg-gradient-to-r from-maluku-50 to-white rounded-2xl p-6 border-l-4 border-maluku-600 shadow-sm mb-6">
+                <h3 class="font-bold text-maluku-800 text-lg mb-2 flex items-center space-x-2">
+                    <i class="fa-solid fa-award text-gold-500"></i>
+                    <span>Capaian Pembelajaran (CP) Fase E</span>
+                </h3>
+                <p class="text-slate-700 leading-relaxed text-sm sm:text-base">
+                    Peserta didik mampu mengevaluasi dan mengkreasi informasi berupa gagasan, pikiran, perasaan, pandangan, arahan atau pesan yang akurat dari menyimak dan membaca berbagai jenis teks (termasuk teks biografi) untuk meneladani karakter dan nilai kehidupan tokoh.
+                </p>
+            </div>
+
+            <!-- Tujuan Pembelajaran -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-maluku-100 text-maluku-700 flex items-center justify-center font-extrabold text-xl mb-4">01</div>
+                    <h4 class="font-bold text-slate-800 text-lg mb-2">Struktur Teks Biografi</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Peserta didik mampu mengidentifikasi dan menganalisis struktur teks biografi secara tepat, meliputi bagian <strong>Orientasi</strong>, <strong>Peristiwa dan Masalah</strong>, serta <strong>Reorientasi</strong>.
+                    </p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-gold-100 text-gold-600 flex items-center justify-center font-extrabold text-xl mb-4">02</div>
+                    <h4 class="font-bold text-slate-800 text-lg mb-2">Kaidah Kebahasaan</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Peserta didik mampu menelaah ciri kebahasaan teks biografi seperti kata ganti orang ketiga, kata kerja tindakan, kata sifat, kata kerja pasif, kata kerja mental, dan konjungsi temporal.
+                    </p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center font-extrabold text-xl mb-4">03</div>
+                    <h4 class="font-bold text-slate-800 text-lg mb-2">Nilai Keteladanan</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Peserta didik mampu menemukan sifat positif dan nilai keteladanan dari tokoh inspiratif serta merefleksikannya dalam kehidupan sehari-hari.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. TAB RUANG MATERI -->
+        <section id="tab-materi" class="tab-content hidden fade-in space-y-8">
+            <div class="mb-4">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-maluku-900 flex items-center space-x-3">
+                    <i class="fa-solid fa-layer-group text-gold-500"></i>
+                    <span>Ruang Materi Interaktif</span>
+                </h2>
+                <p class="text-slate-600 mt-1 text-sm sm:text-base">Pelajari konsep, klik kartu struktur untuk membaliknya, dan buka accordion kebahasaan.</p>
+            </div>
+
+            <!-- Pengertian & Ciri -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100">
+                <h3 class="text-xl font-bold text-maluku-800 mb-3 flex items-center space-x-2">
+                    <i class="fa-solid fa-book-open text-maluku-500"></i>
+                    <span>A. Pengertian & Ciri-Ciri Teks Biografi</span>
+                </h3>
+                <p class="text-slate-700 leading-relaxed mb-5 text-sm sm:text-base">
+                    <strong>Teks Biografi</strong> adalah teks yang mengisahkan riwayat hidup seorang tokoh secara nyata dan ditulis oleh <em>orang lain</em>. Tujuan utamanya adalah menginspirasi pembaca melalui perjalanan, perjuangan, dan nilai keteladanan sang tokoh.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div class="bg-maluku-50 p-4 rounded-xl border border-maluku-100">
+                        <i class="fa-solid fa-check-circle text-maluku-600 mb-2"></i>
+                        <h4 class="font-bold text-sm text-slate-800">Berdasarkan Fakta</h4>
+                        <p class="text-xs text-slate-600 mt-1">Berisi informasi nyata dan dapat dibuktikan kebenarannya.</p>
+                    </div>
+                    <div class="bg-maluku-50 p-4 rounded-xl border border-maluku-100">
+                        <i class="fa-solid fa-user-pen text-maluku-600 mb-2"></i>
+                        <h4 class="font-bold text-sm text-slate-800">Ditulis Orang Lain</h4>
+                        <p class="text-xs text-slate-600 mt-1">Jika ditulis oleh tokoh itu sendiri disebut <em>autobiografi</em>.</p>
+                    </div>
+                    <div class="bg-maluku-50 p-4 rounded-xl border border-maluku-100">
+                        <i class="fa-solid fa-clock-rotate-left text-maluku-600 mb-2"></i>
+                        <h4 class="font-bold text-sm text-slate-800">Pola Kronologis</h4>
+                        <p class="text-xs text-slate-600 mt-1">Disusun berurutan waktu dari masa kecil hingga dewasa.</p>
+                    </div>
+                    <div class="bg-maluku-50 p-4 rounded-xl border border-maluku-100">
+                        <i class="fa-solid fa-lightbulb text-maluku-600 mb-2"></i>
+                        <h4 class="font-bold text-sm text-slate-800">Penuh Keteladanan</h4>
+                        <p class="text-xs text-slate-600 mt-1">Mengandung sifat positif dan pelajaran hidup berharga.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Struktur Teks (Flip Cards) -->
+            <div>
+                <h3 class="text-xl font-bold text-maluku-800 mb-2 flex items-center space-x-2">
+                    <i class="fa-solid fa-cubes text-gold-500"></i>
+                    <span>B. Struktur Teks Biografi (Klik Kartu!)</span>
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-500 mb-4">Sentuh atau klik setiap kartu di bawah ini untuk melihat penjelasan lengkapnya.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Card 1: Orientasi -->
+                    <div class="perspective-1000 h-60 cursor-pointer group" onclick="this.classList.toggle('flipped')">
+                        <div class="relative w-full h-full transform-style-3d">
+                            <!-- Depan -->
+                            <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-maluku-600 to-maluku-800 text-white rounded-2xl p-6 shadow-md flex flex-col items-center justify-center text-center">
+                                <span class="text-xs uppercase tracking-widest text-gold-400 font-bold mb-2">Bagian 1</span>
+                                <i class="fa-solid fa-id-card text-4xl mb-3"></i>
+                                <h4 class="text-2xl font-extrabold">Orientasi</h4>
+                                <p class="text-xs text-maluku-100 mt-3 opacity-80"><i class="fa-solid fa-hand-pointer mr-1"></i> Klik untuk membalik</p>
+                            </div>
+                            <!-- Belakang -->
+                            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-white border-2 border-maluku-600 rounded-2xl p-6 shadow-md flex flex-col justify-center">
+                                <h4 class="font-bold text-maluku-800 text-lg mb-2">Orientasi (Pengenalan)</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Bagian awal yang memuat gambaran umum tokoh, seperti nama lengkap, tempat dan tanggal lahir, latar belakang keluarga, serta riwayat pendidikan dasar.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Peristiwa dan Masalah -->
+                    <div class="perspective-1000 h-60 cursor-pointer group" onclick="this.classList.toggle('flipped')">
+                        <div class="relative w-full h-full transform-style-3d">
+                            <!-- Depan -->
+                            <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-gold-500 to-gold-600 text-maluku-900 rounded-2xl p-6 shadow-md flex flex-col items-center justify-center text-center">
+                                <span class="text-xs uppercase tracking-widest text-maluku-900 font-bold mb-2 opacity-75">Bagian 2</span>
+                                <i class="fa-solid fa-mountain-sun text-4xl mb-3"></i>
+                                <h4 class="text-2xl font-extrabold">Peristiwa & Masalah</h4>
+                                <p class="text-xs text-maluku-900 mt-3 opacity-75"><i class="fa-solid fa-hand-pointer mr-1"></i> Klik untuk membalik</p>
+                            </div>
+                            <!-- Belakang -->
+                            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-white border-2 border-gold-500 rounded-2xl p-6 shadow-md flex flex-col justify-center">
+                                <h4 class="font-bold text-gold-600 text-lg mb-2">Peristiwa & Masalah</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Bagian inti yang menceritakan rangkaian peristiwa penting, tantangan, hambatan, serta cara tokoh tersebut memecahkan masalah hingga mencapai keberhasilan.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Reorientasi -->
+                    <div class="perspective-1000 h-60 cursor-pointer group" onclick="this.classList.toggle('flipped')">
+                        <div class="relative w-full h-full transform-style-3d">
+                            <!-- Depan -->
+                            <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-teal-700 to-slate-800 text-white rounded-2xl p-6 shadow-md flex flex-col items-center justify-center text-center">
+                                <span class="text-xs uppercase tracking-widest text-gold-400 font-bold mb-2">Bagian 3 (Opsional)</span>
+                                <i class="fa-solid fa-flag-checkered text-4xl mb-3"></i>
+                                <h4 class="text-2xl font-extrabold">Reorientasi</h4>
+                                <p class="text-xs text-teal-100 mt-3 opacity-80"><i class="fa-solid fa-hand-pointer mr-1"></i> Klik untuk membalik</p>
+                            </div>
+                            <!-- Belakang -->
+                            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-white border-2 border-teal-700 rounded-2xl p-6 shadow-md flex flex-col justify-center">
+                                <h4 class="font-bold text-teal-800 text-lg mb-2">Reorientasi (Penutup)</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Bagian penutup berisi pandangan, kesimpulan, atau penilaian penulis terhadap keteladanan tokoh. Bagian ini bersifat <strong>opsional</strong> (boleh ada atau tidak).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kaidah Kebahasaan (Accordion) -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100">
+                <h3 class="text-xl font-bold text-maluku-800 mb-4 flex items-center space-x-2">
+                    <i class="fa-solid fa-spell-check text-maluku-500"></i>
+                    <span>C. Kaidah Kebahasaan Teks Biografi</span>
+                </h3>
+                <div class="space-y-3" id="accordion-container">
+                    <!-- Item 1 -->
+                    <div class="border border-slate-200 rounded-xl overflow-hidden">
+                        <button onclick="toggleAccordion(this)" class="w-full px-5 py-4 text-left bg-slate-50 hover:bg-maluku-50 flex items-center justify-between font-bold text-slate-800 transition-colors">
+                            <span>1. Kata Ganti Orang Ketiga (Pronomina)</span>
+                            <i class="fa-solid fa-chevron-down transition-transform duration-300 text-maluku-600"></i>
+                        </button>
+                        <div class="accordion-body hidden px-5 py-4 bg-white text-sm text-slate-600 border-t border-slate-100 leading-relaxed">
+                            <p>Menggunakan kata ganti tunggal seperti <strong>ia, dia, beliau, -nya</strong> untuk merujuk pada tokoh yang diceritakan.</p>
+                            <p class="mt-2 p-3 bg-maluku-50 rounded-lg text-maluku-900 italic"><strong>Contoh:</strong> "<strong>Beliau</strong> dikenal sebagai pemimpin yang berani dan sangat dihormati rakyatnya."</p>
+                        </div>
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="border border-slate-200 rounded-xl overflow-hidden">
+                        <button onclick="toggleAccordion(this)" class="w-full px-5 py-4 text-left bg-slate-50 hover:bg-maluku-50 flex items-center justify-between font-bold text-slate-800 transition-colors">
+                            <span>2. Kata Kerja Tindakan (Verba Material)</span>
+                            <i class="fa-solid fa-chevron-down transition-transform duration-300 text-maluku-600"></i>
+                        </button>
+                        <div class="accordion-body hidden px-5 py-4 bg-white text-sm text-slate-600 border-t border-slate-100 leading-relaxed">
+                            <p>Menjelaskan tindakan fisik atau perbuatan nyata yang dilakukan oleh tokoh.</p>
+                            <p class="mt-2 p-3 bg-maluku-50 rounded-lg text-maluku-900 italic"><strong>Contoh:</strong> "Pattimura <strong>memimpin</strong> pasukan rakyat Maluku <strong>menyerang</strong> Benteng Duurstede."</p>
+                        </div>
+                    </div>
+                    <!-- Item 3 -->
+                    <div class="border border-slate-200 rounded-xl overflow-hidden">
+                        <button onclick="toggleAccordion(this)" class="w-full px-5 py-4 text-left bg-slate-50 hover:bg-maluku-50 flex items-center justify-between font-bold text-slate-800 transition-colors">
+                            <span>3. Kata Sifat (Adjektiva)</span>
+                            <i class="fa-solid fa-chevron-down transition-transform duration-300 text-maluku-600"></i>
+                        </button>
+                        <div class="accordion-body hidden px-5 py-4 bg-white text-sm text-slate-600 border-t border-slate-100 leading-relaxed">
+                            <p>Digunakan untuk mendeskripsikan sifat, karakter, atau kepribadian tokoh secara jelas.</p>
+                            <p class="mt-2 p-3 bg-maluku-50 rounded-lg text-maluku-900 italic"><strong>Contoh:</strong> "Sejak kecil, B.J. Habibie dikenal sebagai anak yang <strong>cerdas</strong>, <strong>tekun</strong>, dan <strong>disiplin</strong>."</p>
+                        </div>
+                    </div>
+                    <!-- Item 4 -->
+                    <div class="border border-slate-200 rounded-xl overflow-hidden">
+                        <button onclick="toggleAccordion(this)" class="w-full px-5 py-4 text-left bg-slate-50 hover:bg-maluku-50 flex items-center justify-between font-bold text-slate-800 transition-colors">
+                            <span>4. Kata Kerja Pasif</span>
+                            <i class="fa-solid fa-chevron-down transition-transform duration-300 text-maluku-600"></i>
+                        </button>
+                        <div class="accordion-body hidden px-5 py-4 bg-white text-sm text-slate-600 border-t border-slate-100 leading-relaxed">
+                            <p>Kata kerja berawalan <em>di-</em> atau <em>ter-</em> yang menjelaskan peristiwa yang dialami tokoh.</p>
+                            <p class="mt-2 p-3 bg-maluku-50 rounded-lg text-maluku-900 italic"><strong>Contoh:</strong> "R.A. Kartini <strong>dianugerahi</strong> gelar Pahlawan Kemerdekaan Nasional oleh pemerintah."</p>
+                        </div>
+                    </div>
+                    <!-- Item 5 -->
+                    <div class="border border-slate-200 rounded-xl overflow-hidden">
+                        <button onclick="toggleAccordion(this)" class="w-full px-5 py-4 text-left bg-slate-50 hover:bg-maluku-50 flex items-center justify-between font-bold text-slate-800 transition-colors">
+                            <span>5. Kata Kerja Mental</span>
+                            <i class="fa-solid fa-chevron-down transition-transform duration-300 text-maluku-600"></i>
+                        </button>
+                        <div class="accordion-body hidden px-5 py-4 bg-white text-sm text-slate-600 border-t border-slate-100 leading-relaxed">
+                            <p>Menggambarkan respons, perasaan, atau pemikiran tokoh terhadap suatu peristiwa.</p>
+                            <p class="mt-2 p-3 bg-maluku-50 rounded-lg text-maluku-900 italic"><strong>Contoh:</strong> "Ia <strong>memahami</strong> betapa pentingnya pendidikan bagi masa depan perempuan."</p>
+                        </div>
+                    </div>
+                    <!-- Item 6 -->
+                    <div class="border border-slate-200 rounded-xl overflow-hidden">
+                        <button onclick="toggleAccordion(this)" class="w-full px-5 py-4 text-left bg-slate-50 hover:bg-maluku-50 flex items-center justify-between font-bold text-slate-800 transition-colors">
+                            <span>6. Konjungsi Temporal (Urutan Waktu)</span>
+                            <i class="fa-solid fa-chevron-down transition-transform duration-300 text-maluku-600"></i>
+                        </button>
+                        <div class="accordion-body hidden px-5 py-4 bg-white text-sm text-slate-600 border-t border-slate-100 leading-relaxed">
+                            <p>Kata sambung yang menyatakan urutan waktu peristiwa, seperti <em>kemudian, selanjutnya, setelah itu, pada akhirnya, sejak</em>.</p>
+                            <p class="mt-2 p-3 bg-maluku-50 rounded-lg text-maluku-900 italic"><strong>Contoh:</strong> "<strong>Setelah</strong> menamatkan sekolah di Indonesia, beliau <strong>kemudian</strong> melanjutkan studi ke Jerman."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TAB TOKOH INSPIRATIF -->
+        <section id="tab-tokoh" class="tab-content hidden fade-in">
+            <div class="mb-6">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-maluku-900 flex items-center space-x-3">
+                    <i class="fa-solid fa-star text-gold-500"></i>
+                    <span>Pojok Tokoh Inspiratif</span>
+                </h2>
+                <p class="text-slate-600 mt-1 text-sm sm:text-base">Bacalah kisah singkat tokoh berikut, lalu klik tombol untuk menemukan nilai keteladanan mereka.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Tokoh 1: Kapitan Pattimura -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden flex flex-col">
+                    <div class="bg-gradient-to-br from-maluku-800 to-maluku-600 p-6 text-white text-center relative">
+                        <div class="w-16 h-16 mx-auto bg-gold-500 text-maluku-900 rounded-full flex items-center justify-center text-3xl shadow-lg mb-3">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold">Kapitan Pattimura</h3>
+                        <p class="text-xs text-maluku-100 font-medium">Pahlawan Nasional dari Maluku (1783–1817)</p>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            Lahir dengan nama Thomas Matulessy di Saparua, Maluku Tengah. Ia memimpin perlawanan rakyat Maluku melawan penjajahan Belanda pada tahun 1817 untuk membela hak dan martabat rakyatnya. Perjuangannya yang gagah berani berhasil merebut Benteng Duurstede dan menyatukan semangat perlawanan di seluruh Maluku.
+                        </p>
+                        <div>
+                            <button onclick="toggleKeteladanan('keteladanan-1')" class="w-full py-2.5 px-4 rounded-xl bg-maluku-50 hover:bg-maluku-100 text-maluku-700 font-bold text-sm transition-colors flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-sparkles text-gold-500"></i>
+                                <span>Temukan Nilai Keteladanan</span>
+                            </button>
+                            <div id="keteladanan-1" class="hidden mt-4 p-4 bg-gold-100/60 border border-gold-400/50 rounded-xl text-sm text-slate-800 fade-in">
+                                <p class="font-bold text-maluku-900 mb-1"><i class="fa-solid fa-gem text-gold-600 mr-1"></i> Nilai Keteladanan:</p>
+                                <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm">
+                                    <li><strong>Keberanian:</strong> Berani melawan ketidakadilan demi rakyat.</li>
+                                    <li><strong>Rela Berkorban:</strong> Mendahulukan kepentingan bangsa di atas keselamatan pribadi.</li>
+                                    <li><strong>Persatuan:</strong> Mampu merangkul masyarakat untuk bersatu.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tokoh 2: B.J. Habibie -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden flex flex-col">
+                    <div class="bg-gradient-to-br from-sky-800 to-teal-600 p-6 text-white text-center relative">
+                        <div class="w-16 h-16 mx-auto bg-white text-sky-800 rounded-full flex items-center justify-center text-3xl shadow-lg mb-3">
+                            <i class="fa-solid fa-plane-up"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold">B.J. Habibie</h3>
+                        <p class="text-xs text-sky-100 font-medium">Bapak Teknologi Indonesia (1936–2019)</p>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            Bacharuddin Jusuf Habibie adalah Presiden ke-3 RI sekaligus ilmuwan penerbangan kelas dunia. Meskipun menghadapi keterbatasan dan ujian berat di negeri orang, beliau tekun belajar hingga menemukan "Teori Keretakan" (Crack Progression Theory) yang diakui secara internasional dan merancang pesawat N-250 Gatotkaca.
+                        </p>
+                        <div>
+                            <button onclick="toggleKeteladanan('keteladanan-2')" class="w-full py-2.5 px-4 rounded-xl bg-maluku-50 hover:bg-maluku-100 text-maluku-700 font-bold text-sm transition-colors flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-sparkles text-gold-500"></i>
+                                <span>Temukan Nilai Keteladanan</span>
+                            </button>
+                            <div id="keteladanan-2" class="hidden mt-4 p-4 bg-gold-100/60 border border-gold-400/50 rounded-xl text-sm text-slate-800 fade-in">
+                                <p class="font-bold text-maluku-900 mb-1"><i class="fa-solid fa-gem text-gold-600 mr-1"></i> Nilai Keteladanan:</p>
+                                <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm">
+                                    <li><strong>Kerja Keras & Disiplin:</strong> Belajar dan berkarya tanpa kenal lelah.</li>
+                                    <li><strong>Cinta Tanah Air:</strong> Pulang untuk membangun negeri sendiri.</li>
+                                    <li><strong>Rendah Hati:</strong> Tetap santun meski berprestasi di tingkat dunia.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tokoh 3: R.A. Kartini -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden flex flex-col">
+                    <div class="bg-gradient-to-br from-amber-700 to-gold-500 p-6 text-white text-center relative">
+                        <div class="w-16 h-16 mx-auto bg-white text-amber-700 rounded-full flex items-center justify-center text-3xl shadow-lg mb-3">
+                            <i class="fa-solid fa-feather-pointed"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold">R.A. Kartini</h3>
+                        <p class="text-xs text-amber-100 font-medium">Pelopor Emansipasi Perempuan (1879–1904)</p>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            Raden Ajeng Kartini lahir di Jepara pada masa ketika perempuan terbatas akses pendidikannya. Di tengah tradisi pingitan, beliau terus membaca buku dan menulis surat-surat pemikiran yang visioner. Cita-citanya untuk mencerdaskan bangsa diwujudkan dengan mendirikan sekolah bagi kaum perempuan.
+                        </p>
+                        <div>
+                            <button onclick="toggleKeteladanan('keteladanan-3')" class="w-full py-2.5 px-4 rounded-xl bg-maluku-50 hover:bg-maluku-100 text-maluku-700 font-bold text-sm transition-colors flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-sparkles text-gold-500"></i>
+                                <span>Temukan Nilai Keteladanan</span>
+                            </button>
+                            <div id="keteladanan-3" class="hidden mt-4 p-4 bg-gold-100/60 border border-gold-400/50 rounded-xl text-sm text-slate-800 fade-in">
+                                <p class="font-bold text-maluku-900 mb-1"><i class="fa-solid fa-gem text-gold-600 mr-1"></i> Nilai Keteladanan:</p>
+                                <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm">
+                                    <li><strong>Gemar Membaca:</strong> Haus ilmu meski dalam keterbatasan.</li>
+                                    <li><strong>Visioner:</strong> Memiliki cita-cita besar untuk kemajuan sesama.</li>
+                                    <li><strong>Pantang Menyerah:</strong> Tidak berhenti berjuang menghadapi tradisi.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. TAB KUIS INTERAKTIF -->
+        <section id="tab-kuis" class="tab-content hidden fade-in">
+            <div class="max-w-3xl mx-auto">
+                <div class="mb-6 text-center">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-maluku-900 flex items-center justify-center space-x-3">
+                        <i class="fa-solid fa-pen-to-square text-gold-500"></i>
+                        <span>Kuis Interaktif</span>
+                    </h2>
+                    <p class="text-slate-600 mt-1 text-sm sm:text-base">Uji pemahamanmu tentang struktur, kebahasaan, dan keteladanan teks biografi.</p>
+                </div>
+
+                <!-- Quiz Card -->
+                <div id="quiz-box" class="bg-white rounded-3xl shadow-md border border-slate-100 p-6 sm:p-8">
+                    <!-- Progress Bar -->
+                    <div class="flex items-center justify-between text-xs font-bold text-maluku-700 mb-2">
+                        <span id="quiz-progress-text">Soal 1 dari 5</span>
+                        <span id="quiz-score-badge" class="bg-gold-100 text-gold-600 px-3 py-1 rounded-full">Skor: 0</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden mb-6">
+                        <div id="quiz-progress-bar" class="bg-maluku-600 h-full transition-all duration-300" style="width: 20%"></div>
+                    </div>
+
+                    <!-- Pertanyaan -->
+                    <h3 id="quiz-question" class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed mb-5">Memuat pertanyaan...</h3>
+
+                    <!-- Pilihan Jawaban -->
+                    <div id="quiz-options" class="space-y-3 mb-6"></div>
+
+                    <!-- Feedback Jawaban -->
+                    <div id="quiz-feedback" class="hidden p-4 rounded-xl text-sm mb-6 font-medium"></div>
+
+                    <!-- Tombol Selanjutnya -->
+                    <div class="flex justify-end">
+                        <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-6 py-3 rounded-xl bg-maluku-700 hover:bg-maluku-800 text-white font-bold text-sm shadow transition-all flex items-center space-x-2">
+                            <span>Soal Berikutnya</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hasil Akhir Kuis -->
+                <div id="quiz-result" class="hidden bg-white rounded-3xl shadow-md border border-slate-100 p-8 text-center fade-in">
+                    <div id="result-icon" class="w-20 h-20 mx-auto rounded-full flex items-center justify-center text-4xl mb-4 shadow-md"></div>
+                    <h3 class="text-2xl font-extrabold text-maluku-900 mb-1">Kuis Selesai!</h3>
+                    <p class="text-slate-500 text-sm mb-4">Berikut adalah pencapaian belajarmu:</p>
+                    <div class="text-5xl font-extrabold text-maluku-700 mb-4" id="result-score">0</div>
+                    <p id="result-message" class="text-slate-700 text-sm sm:text-base max-w-md mx-auto mb-8 leading-relaxed"></p>
+                    <button onclick="resetQuiz()" class="px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-maluku-900 font-bold text-sm shadow-md transition-all inline-flex items-center space-x-2">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>Ulangi Kuis</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. TAB REFLEKSI SISWA -->
+        <section id="tab-refleksi" class="tab-content hidden fade-in">
+            <div class="max-w-4xl mx-auto">
+                <div class="mb-6">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-maluku-900 flex items-center space-x-3">
+                        <i class="fa-solid fa-heart text-gold-500"></i>
+                        <span>Refleksi & Kartu Motivasi</span>
+                    </h2>
+                    <p class="text-slate-600 mt-1 text-sm sm:text-base">Tuliskan namamu dan satu nilai keteladanan yang ingin kamu terapkan dalam kehidupan sehari-hari.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                    <!-- Form Input -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                        <form id="refleksi-form" onsubmit="buatKartuMotivasi(event)" class="space-y-4">
+                            <div>
+                                <label for="nama-siswa" class="block text-sm font-bold text-slate-700 mb-1">Nama Lengkap</label>
+                                <input type="text" id="nama-siswa" required placeholder="Contoh: Rina Sari" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-maluku-500 focus:ring-2 focus:ring-maluku-100 outline-none text-sm transition-all">
+                            </div>
+                            <div>
+                                <label for="tokoh-pilihan" class="block text-sm font-bold text-slate-700 mb-1">Tokoh Idola</label>
+                                <select id="tokoh-pilihan" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-maluku-500 focus:ring-2 focus:ring-maluku-100 outline-none text-sm bg-white transition-all">
+                                    <option value="Kapitan Pattimura">Kapitan Pattimura</option>
+                                    <option value="B.J. Habibie">B.J. Habibie</option>
+                                    <option value="R.A. Kartini">R.A. Kartini</option>
+                                    <option value="Tokoh Inspiratif Lainnya">Tokoh Inspiratif Lainnya</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="nilai-keteladanan" class="block text-sm font-bold text-slate-700 mb-1">1 Nilai Keteladanan yang Ingin Ditiru</label>
+                                <textarea id="nilai-keteladanan" rows="3" required placeholder="Contoh: Saya ingin meneladani keberanian dan semangat pantang menyerah dalam belajar setiap hari." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-maluku-500 focus:ring-2 focus:ring-maluku-100 outline-none text-sm transition-all resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-maluku-700 hover:bg-maluku-800 text-white font-bold text-sm shadow transition-all flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <span>Buat Kartu Motivasi</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Preview Kartu Motivasi -->
+                    <div class="flex flex-col">
+                        <div id="kartu-motivasi" class="bg-gradient-to-br from-maluku-900 via-maluku-800 to-teal-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+                            <div class="absolute -top-10 -right-10 w-36 h-36 bg-gold-500/20 rounded-full blur-2xl"></div>
+                            <div class="flex items-center justify-between mb-6 relative z-10">
+                                <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Komitmen Keteladanan</span>
+                                <i class="fa-solid fa-quote-right text-2xl text-white/30"></i>
+                            </div>
+                            <p id="card-quote" class="text-base sm:text-lg font-medium italic leading-relaxed mb-6 relative z-10 text-maluku-50">
+                                "Isi formulir di samping untuk menampilkan kartu motivasi pribadimu di sini."
+                            </p>
+                            <div class="border-t border-white/20 pt-4 flex items-center justify-between relative z-10">
+                                <div>
+                                    <p id="card-nama" class="font-bold text-gold-400 text-sm sm:text-base">Nama Siswa</p>
+                                    <p id="card-tokoh" class="text-xs text-maluku-100">Terinspirasi dari: -</p>
+                                </div>
+                                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-gold-400">
+                                    <i class="fa-solid fa-award"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="unduhRefleksi()" id="btn-unduh" class="mt-4 py-2.5 px-4 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm shadow-sm transition-all flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-download text-maluku-600"></i>
+                            <span>Simpan / Unduh Catatan (.txt)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-auto py-5 text-center text-xs sm:text-sm text-slate-500 px-4">
+        <p class="font-semibold text-maluku-800">Jelajah Biografi: Memetik Keteladanan Tokoh Inspiratif</p>
+        <p class="mt-1">Dikembangkan oleh <span class="font-medium text-slate-700">Armiah Untung, S.Pd.</span> • SMA Negeri 29 Maluku Tengah</p>
+    </footer>
+
+    <!-- Modal Petunjuk Penggunaan -->
+    <div id="modal-petunjuk" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl fade-in relative">
+            <button onclick="toggleModal('modal-petunjuk', false)" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-xl font-extrabold text-maluku-900 mb-4 flex items-center space-x-2">
+                <i class="fa-solid fa-circle-info text-gold-500"></i>
+                <span>Petunjuk Penggunaan</span>
+            </h3>
+            <ol class="list-decimal list-inside space-y-2.5 text-sm text-slate-600 leading-relaxed mb-6">
+                <li>Gunakan menu navigasi di bagian atas untuk berpindah antarhalaman tanpa memuat ulang browser.</li>
+                <li>Baca <strong>CP & TP</strong> agar kamu mengetahui target pembelajaran hari ini.</li>
+                <li>Di <strong>Ruang Materi</strong>, klik kartu struktur untuk membaliknya dan klik judul kebahasaan untuk melihat contoh kalimat.</li>
+                <li>Kunjungi <strong>Tokoh Inspiratif</strong> dan tekan tombol <em>"Temukan Nilai Keteladanan"</em>.</li>
+                <li>Kerjakan <strong>Kuis Interaktif</strong> dan buat kartu motivasimu di tab <strong>Refleksi</strong>.</li>
+            </ol>
+            <button onclick="toggleModal('modal-petunjuk', false)" class="w-full py-3 rounded-xl bg-maluku-700 hover:bg-maluku-800 text-white font-bold text-sm transition-colors">
+                Saya Mengerti
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Interaktif -->
+    <script>
+        // 1. Navigasi Tab Tanpa Reload
+        function switchTab(tabName) {
+            // Sembunyikan semua konten tab
+            document.querySelectorAll('.tab-content').forEach(section => {
+                section.classList.add('hidden');
+            });
+            // Tampilkan tab yang dipilih
+            const target = document.getElementById('tab-' + tabName);
+            if (target) target.classList.remove('hidden');
+
+            // Update styling tombol navigasi
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.getAttribute('data-tab') === tabName) {
+                    btn.className = 'nav-btn active whitespace-nowrap px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center space-x-2 bg-gold-500 text-maluku-900 shadow-sm';
+                } else {
+                    btn.className = 'nav-btn whitespace-nowrap px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center space-x-2 text-maluku-100 hover:bg-maluku-800';
+                }
+            });
+
+            // Scroll ke atas layar secara halus
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 2. Modal Petunjuk
+        function toggleModal(modalId, show) {
+            const modal = document.getElementById(modalId);
+            if (show) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // 3. Accordion Kebahasaan
+        function toggleAccordion(button) {
+            const body = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            body.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // 4. Toggle Nilai Keteladanan Tokoh
+        function toggleKeteladanan(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        // 5. Data & Logika Kuis Interaktif
+        const quizData = [
+            {
+                question: "Bagian struktur teks biografi yang berisi pengenalan awal tokoh seperti nama, tempat tanggal lahir, dan latar belakang keluarga disebut...",
+                options: ["Reorientasi", "Orientasi", "Peristiwa dan Masalah", "Koda"],
+                answer: 1,
+                explanation: "Orientasi adalah bagian awal teks biografi yang memperkenalkan identitas dan latar belakang tokoh."
+            },
+            {
+                question: "Perhatikan kalimat berikut: 'Setelah menamatkan sekolahnya di Indonesia, beliau kemudian melanjutkan studi ke Jerman.' Kata yang dicetak miring dalam teks biografi tersebut merupakan contoh kaidah kebahasaan...",
+                options: ["Kata kerja mental", "Kata sifat", "Konjungsi temporal", "Kata kerja pasif"],
+                answer: 2,
+                explanation: "Kata 'setelah' dan 'kemudian' merupakan konjungsi temporal yang menyatakan urutan waktu."
+            },
+            {
+                question: "Apa perbedaan utama antara teks biografi dan teks autobiografi?",
+                options: [
+                    "Biografi ditulis oleh orang lain, sedangkan autobiografi ditulis oleh tokoh itu sendiri.",
+                    "Biografi berisi cerita fiksi, sedangkan autobiografi berisi fakta.",
+                    "Autobiografi selalu ditulis menggunakan kata ganti orang ketiga.",
+                    "Tidak ada perbedaan di antara keduanya."
+                ],
+                answer: 0,
+                explanation: "Biografi ditulis oleh orang lain tentang seorang tokoh, sedangkan autobiografi ditulis sendiri oleh tokoh tersebut."
+            },
+            {
+                question: "Manakah kalimat berikut yang menggunakan kata kerja tindakan (verba material)?",
+                options: [
+                    "Kapitan Pattimura sangat mencintai tanah kelahirannya.",
+                    "R.A. Kartini adalah sosok perempuan yang cerdas dan visioner.",
+                    "Pattimura memimpin pasukan rakyat Maluku menyerang Benteng Duurstede.",
+                    "B.J. Habibie merasa bangga terhadap putra-putri bangsa."
+                ],
+                answer: 2,
+                explanation: "Kata 'memimpin' dan 'menyerang' menunjukkan tindakan fisik nyata yang dilakukan oleh tokoh."
+            },
+            {
+                question: "Sikap B.J. Habibie yang tekun belajar di luar negeri hingga berhasil menemukan teori penerbangan kelas dunia dan kembali membangun Indonesia mencerminkan nilai keteladanan...",
+                options: [
+                    "Pemalu dan mudah menyerah",
+                    "Kerja keras, disiplin, dan cinta tanah air",
+                    "Individualis dan tertutup",
+                    "Sombong terhadap prestasi"
+                ],
+                answer: 1,
+                explanation: "Ketekunan beliau menunjukkan kerja keras dan disiplin, sedangkan kepulangannya untuk membangun negeri menunjukkan cinta tanah air."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function loadQuestion() {
+            answered = false;
+            const q = quizData[currentQuestion];
+            document.getElementById('quiz-progress-text').textContent = `Soal ${currentQuestion + 1} dari ${quizData.length}`;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
+            document.getElementById('quiz-score-badge').textContent = `Skor: ${score}`;
+            document.getElementById('quiz-question').textContent = q.question;
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-maluku-500 hover:bg-maluku-50 transition-all text-sm font-medium text-slate-700 flex items-center space-x-3';
+                const letter = String.fromCharCode(65 + idx);
+                btn.innerHTML = `<span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 font-bold flex items-center justify-center flex-shrink-0">${letter}</span><span>${opt}</span>`;
+                btn.onclick = () => selectAnswer(idx, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+        }
+
+        function selectAnswer(selectedIndex, selectedBtn) {
+            if (answered) return;
+            answered = true;
+
+            const q = quizData[currentQuestion];
+            const buttons = document.getElementById('quiz-options').querySelectorAll('button');
+            const feedback = document.getElementById('quiz-feedback');
+
+            if (selectedIndex === q.answer) {
+                score += 20;
+                selectedBtn.className = 'w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 transition-all text-sm font-semibold flex items-center space-x-3';
+                feedback.className = 'p-4 rounded-xl text-sm mb-6 font-medium bg-emerald-50 border border-emerald-200 text-emerald-800';
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-2 text-emerald-600"></i><strong>Benar!</strong> ${q.explanation}`;
+            } else {
+                selectedBtn.className = 'w-full text-left p-4 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 transition-all text-sm font-semibold flex items-center space-x-3';
+                buttons[q.answer].className = 'w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 transition-all text-sm font-semibold flex items-center space-x-3';
+                feedback.className = 'p-4 rounded-xl text-sm mb-6 font-medium bg-rose-50 border border-rose-200 text-rose-800';
+                feedback.innerHTML = `<i class="fa-solid fa-circle-xmark mr-2 text-rose-600"></i><strong>Kurang tepat.</strong> ${q.explanation}`;
+            }
+
+            document.getElementById('quiz-score-badge').textContent = `Skor: ${score}`;
+            feedback.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.querySelector('span').textContent = currentQuestion < quizData.length - 1 ? 'Soal Berikutnya' : 'Lihat Hasil';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-box').classList.add('hidden');
+            const resultDiv = document.getElementById('quiz-result');
+            resultDiv.classList.remove('hidden');
+            document.getElementById('result-score').textContent = score;
+
+            const icon = document.getElementById('result-icon');
+            const msg = document.getElementById('result-message');
+
+            if (score >= 80) {
+                icon.className = 'w-20 h-20 mx-auto rounded-full flex items-center justify-center text-4xl mb-4 shadow-md bg-gold-100 text-gold-600';
+                icon.innerHTML = '<i class="fa-solid fa-trophy"></i>';
+                msg.textContent = 'Luar biasa! Pemahamanmu tentang teks biografi sudah sangat baik. Teruslah meneladani semangat para tokoh inspiratif!';
+            } else if (score >= 60) {
+                icon.className = 'w-20 h-20 mx-auto rounded-full flex items-center justify-center text-4xl mb-4 shadow-md bg-maluku-100 text-maluku-700';
+                icon.innerHTML = '<i class="fa-solid fa-thumbs-up"></i>';
+                msg.textContent = 'Bagus sekali! Kamu sudah memahami sebagian besar materi. Yuk, baca kembali Ruang Materi sedikit lagi agar makin mantap!';
+            } else {
+                icon.className = 'w-20 h-20 mx-auto rounded-full flex items-center justify-center text-4xl mb-4 shadow-md bg-amber-100 text-amber-600';
+                icon.innerHTML = '<i class="fa-solid fa-seedling"></i>';
+                msg.textContent = 'Jangan berkecil hati! Belajar adalah sebuah proses. Silakan ulangi materi dan coba kuis ini kembali ya.';
+            }
+        }
+
+        function resetQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-box').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        // Inisialisasi kuis saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            loadQuestion();
+        });
+
+        // 6. Refleksi & Kartu Motivasi
+        function buatKartuMotivasi(e) {
+            e.preventDefault();
+            const nama = document.getElementById('nama-siswa').value.trim();
+            const tokoh = document.getElementById('tokoh-pilihan').value;
+            const nilai = document.getElementById('nilai-keteladanan').value.trim();
+
+            document.getElementById('card-nama').textContent = nama;
+            document.getElementById('card-tokoh').textContent = 'Terinspirasi dari: ' + tokoh;
+            document.getElementById('card-quote').textContent = `"${nilai}"`;
+        }
+
+        function unduhRefleksi() {
+            const nama = document.getElementById('card-nama').textContent;
+            const tokoh = document.getElementById('card-tokoh').textContent;
+            const quote = document.getElementById('card-quote').textContent;
+
+            const textContent = `KARTU MOTIVASI & REFLEKSI DIRI\nJelajah Biografi - Bahasa Indonesia Kelas X (Fase E)\nSMA Negeri 29 Maluku Tengah\n=====================================\n\nNama Siswa : ${nama}\n${tokoh}\nKomitmen Keteladanan:\n${quote}\n\nTeruslah berkarya dan jadilah inspirasi bagi sesama!`;
+
+            const blob = new Blob([textContent], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Refleksi_Biografi_${nama.replace(/\s+/g, '_')}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
